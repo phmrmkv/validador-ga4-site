@@ -1,0 +1,119 @@
+---
+import Legal from '@/layouts/Legal.astro';
+---
+
+<Legal
+  idioma="es"
+  title="Política de privacidad de la versión empresarial | Validador GA4"
+  description="Política de privacidad de la versión empresarial de Validador GA4 sobre el inicio de sesión con Google, el control de acceso y la medición del uso interno en un servidor de PHMR."
+  titulo="Política de privacidad de Validador GA4 · Empresa"
+  meta="Actualizada el 19 de noviembre de 2026 · Versión de la extensión 2.2.0"
+  alternates={{ pt: '/privacidade-empresa/', en: '/en/privacy-company/', es: '/es/privacidad-empresa/' }}
+>
+  <section class="legal-resumo" aria-labelledby="resumen">
+    <h2 id="resumen">Resumen</h2>
+    <ul>
+      <li>Esta política solo se aplica a la versión empresarial de Validador GA4. La versión pública tiene su propia política, que se mantiene sin cambios.</li>
+      <li>Para iniciar sesión, utilizas tu cuenta corporativa de Google. Recibimos tu nombre y correo electrónico. Nunca vemos tu contraseña.</li>
+      <li>Enviamos al servidor de PHMR qué funciones de la extensión usas y en qué sitios ejecutaste una validación. De cada sitio solo enviamos su nombre.</li>
+      <li>Si haces clic en «Sugerir al plan», enviamos al servidor el evento, el parámetro, el valor, el significado y la ruta de la pantalla para que un administrador los revise y registre en la hoja de cálculo del plan. Esto solo ocurre cuando haces clic y solo los administradores pueden ver esos datos.</li>
+      <li>Nunca enviamos el contenido del <code>dataLayer</code>, los datos enviados por las páginas, las direcciones completas, el contenido de las páginas ni tu hoja de cálculo.</li>
+      <li>Solo los administradores ven estos datos. Los eventos de uso se eliminan después de 180 días.</li>
+    </ul>
+  </section>
+
+  <h2>1. Quién trata los datos</h2>
+  <p>
+    PHMR Tech Solutions es responsable de esta versión y de un servidor propio para controlar el acceso y medir el uso. Puedes contactarnos en{" "}
+    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
+  </p>
+  <p>
+    La versión empresarial se distribuye a un grupo cerrado de personas del dominio corporativo. El acceso queda <strong>pendiente</strong> hasta que un administrador lo apruebe.
+  </p>
+
+  <h2>2. Qué datos se tratan</h2>
+  <ul>
+    <li>El <strong>nombre y el correo electrónico</strong> de tu cuenta de Google y el identificador interno de esa cuenta (<code>google_sub</code>), que usamos para reconocerte aunque cambie tu correo electrónico.</li>
+    <li>El <strong>equipo</strong> (QA, Dev, CRO, UX u Otro) que el administrador selecciona al aprobar tu acceso.</li>
+    <li>Los <strong>eventos de uso</strong> que figuran en la siguiente lista cerrada. El servidor rechaza cualquier otro evento.
+      <ul>
+        <li>Apertura del panel y pantalla en la que se abrió (panel, ventana, herramientas para desarrolladores u opciones).</li>
+        <li>Pestaña de la extensión que se abrió.</li>
+        <li>Carga de un plan de medición, con el origen y la cantidad de eventos del plan, nunca su contenido.</li>
+        <li>Resumen de una validación, con el <strong>nombre del sitio (hostname)</strong> y la cantidad de elementos correctos, con alertas y con errores.</li>
+        <li>Función utilizada, por ejemplo, probar la instalación o exportar.</li>
+        <li>Error de la extensión (solo un código).</li>
+      </ul>
+    </li>
+    <li>Las <strong>sugerencias al plan</strong>, solo cuando haces clic en «Sugerir al plan». Se incluyen el nombre del evento, el parámetro, el valor sugerido (con los datos personales ya enmascarados), el significado que escribas y la ruta de la pantalla (sin la dirección completa ni los parámetros de consulta), junto con tu correo electrónico y tu equipo. Si eres administrador, también registramos quién aprobó o rechazó la sugerencia y cuándo.</li>
+    <li>Con cada evento se envían la fecha y la hora, la versión de la extensión y el navegador (Chrome o Edge).</li>
+    <li>Las fechas de creación del acceso, aprobación y último acceso, y la identidad de quien lo aprobó.</li>
+  </ul>
+  <p>
+    <strong>Importante.</strong> El nombre del sitio que aparece en el resumen de validación revela qué sitios probó cada persona. Los administradores ven este dato asociado a tu nombre.
+  </p>
+
+  <h2>3. Para qué usamos los datos</h2>
+  <p>Usamos los datos exclusivamente con dos fines.</p>
+  <ul>
+    <li><strong>Control de acceso.</strong> Permitir el uso únicamente a las personas aprobadas y bloquear a quienes no deban usar la extensión.</li>
+    <li><strong>Medición del uso interno.</strong> Saber quién usa la extensión, cuándo y qué funciones utiliza para decidir qué mejorar y facilitar el soporte.</li>
+  </ul>
+  <p>No vendemos estos datos, no los usamos para publicidad, análisis de crédito o préstamos y no los transferimos a terceros.</p>
+
+  <h2>4. Qué datos no se recopilan</h2>
+  <ul>
+    <li>El contenido del <code>dataLayer</code> y el contenido de las solicitudes enviadas por el sitio.</li>
+    <li>Las direcciones completas de las páginas (solo se incluye el nombre del sitio en el resumen de validación).</li>
+    <li>El contenido de las páginas, textos, formularios, contraseñas y cookies.</li>
+    <li>El contenido del plan de medición y el enlace de la hoja de cálculo.</li>
+    <li>Tu contraseña de Google y cualquier acceso a Gmail, Drive u otros servicios. La extensión solo solicita tu nombre y tu correo electrónico (permisos <code>openid</code>, <code>email</code> y <code>profile</code>).</li>
+  </ul>
+  <p>
+    Estos datos se siguen tratando únicamente en tu navegador, como se describe en la <a href="/es/privacidad/">política de la versión pública</a>. Hasta que se autorice tu acceso, la extensión tampoco registra nada de las páginas.
+  </p>
+
+  <h2>5. Dónde se guardan los datos</h2>
+  <p>
+    En un servidor propio de PHMR alojado en Brasil. No usamos Google Analytics, Firebase ni ningún otro servicio de análisis de terceros para esta medición. El acceso al servidor está protegido mediante HTTPS.
+  </p>
+  <p>
+    El inicio de sesión se realiza a través de Google, que tiene su propia política de privacidad en <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+  </p>
+
+  <h2>6. Cuánto tiempo conservamos los datos</h2>
+  <ul>
+    <li><strong>Eventos de uso.</strong> Se conservan 180 días. Después se eliminan automáticamente.</li>
+    <li><strong>Sugerencias al plan.</strong> Se conservan mientras sean útiles para la revisión y el registro de lo incorporado a la hoja de cálculo. Si solicitas la eliminación, borramos tu correo electrónico de las sugerencias.</li>
+    <li><strong>Sesiones de inicio de sesión.</strong> Se conservan hasta 30 días después de que caduquen o se cierren.</li>
+    <li><strong>Registro de usuario (nombre, correo electrónico, equipo y estado del acceso).</strong> Se conserva mientras tengas acceso. Si solicitas su eliminación, lo borramos.</li>
+    <li>El servidor tiene una copia de seguridad diaria que se conserva hasta 7 días, además de una copia semanal del proveedor de alojamiento. Los datos eliminados desaparecen de esas copias cuando estas caducan.</li>
+  </ul>
+  <p>Si el servidor no está disponible, quienes ya tienen acceso autorizado pueden seguir usando la extensión hasta 24 horas después de la última confirmación.</p>
+
+  <h2>7. Quién tiene acceso</h2>
+  <p>
+    Solo los administradores de PHMR acceden a los datos mediante el panel de administración y, en el caso de las sugerencias al plan, mediante la pestaña «Sugerencias» de la extensión. El acceso requiere iniciar sesión con una cuenta de Google autorizada. Se registran las acciones de los administradores (aprobar, bloquear, cambiar de equipo, exportar y eliminar). Los datos no se comparten con tu empresa, a menos que la ley lo exija o tú lo autorices.
+  </p>
+
+  <h2>8. Tus derechos</h2>
+  <p>
+    Según la LGPD, puedes solicitar la confirmación del tratamiento, el acceso, la corrección, la anonimización, la portabilidad y la eliminación de tus datos, además de informarte sobre con quién se comparten. Para solicitarlo, escribe a{" "}
+    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a> desde el correo electrónico de tu cuenta. La eliminación borra tu registro, tus sesiones y tus eventos de uso. Para volver a acceder, tendrás que presentar una nueva solicitud y recibir una nueva aprobación.
+  </p>
+  <p>También puedes cerrar sesión en cualquier momento con la opción «Salir» de la extensión y desinstalarla.</p>
+
+  <h2>9. Uso Limitado (Chrome Web Store)</h2>
+  <p>
+    El uso de los datos de usuario tratados por Validador GA4 · Empresa cumple con la Política de Datos de Usuario de Chrome Web Store, incluidos los requisitos de Uso Limitado. Los datos se utilizan solo para controlar el acceso y medir el uso interno. No se venden ni se usan para publicidad, análisis de crédito o préstamos. Solo los administradores pueden verlos.
+  </p>
+
+  <h2>10. Cambios en esta política</h2>
+  <p>Si esta política cambia, la nueva versión se publicará en esta página con la fecha de actualización.</p>
+
+  <h2>11. Contacto</h2>
+  <p>
+    Puedes escribir a PHMR Tech Solutions a{" "}
+    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
+  </p>
+</Legal>

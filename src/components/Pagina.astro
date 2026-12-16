@@ -1,0 +1,256 @@
+---
+import { tradutor } from '@/idiomas';
+const t = tradutor(Astro.url);
+import { inicio, idiomaDaPagina } from '@/idiomas';
+const idioma = idiomaDaPagina(Astro.url);
+import Base from '@/layouts/Base.astro';
+import Cabecalho from '@/components/Cabecalho.astro';
+import Rodape from '@/components/Rodape.astro';
+import Dialogos from '@/components/Dialogos.astro';
+import Mesa from '@/components/Mesa.astro';
+
+const seta = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg>';
+
+const grupos = [
+  {
+    titulo: t("Compara o dataLayer com o plano", "Check the dataLayer against the plan", "Compara el dataLayer con el plan"),
+    texto:
+      t("Cada push recebe o resultado OK, alerta ou ERRO e um placar de chaves certas. As regras vêm do plano: chave obrigatória, tipo, lista de valores aceitos, formato de URL, items[] e regras cruzadas entre campos.", "Each push gets an OK, warning or error and a count of matching keys. The plan defines required keys, types, allowed values, URL formats, items[] and dependencies between fields.", "Cada push recibe un resultado (OK, alerta o error) y un recuento de las claves correctas. El plan define las claves obligatorias, tipos, valores admitidos, formatos de URL, items[] y reglas entre campos."),
+    termos: [t("obrigatoriedade", "required fields", "campos obligatorios"), t("tipo", "type", "tipo"), t("valores aceitos", "accepted values", "valores admitidos"), 'items[]', 'ecommerce: null', t("chave fora do plano", "unplanned key", "clave fuera del plan")],
+  },
+  {
+    titulo: t("Decodifica e liga os hits do GA4", "Decode and match GA4 hits", "Decodifica y relaciona los hits de GA4"),
+    texto:
+      t("Lê os envios para /g/collect e /mp/collect e mostra cada hit embaixo do push que o originou, com o que não chegou ou chegou diferente. Um hit sem push de mesmo nome também é conferido com as regras do plano.", "See requests to /g/collect and /mp/collect under the push that triggered them. Spot missing or changed data. Hits without a push of the same name are also checked against the plan.", "Revisa los envíos a /g/collect y /mp/collect debajo del push que los generó. Detecta qué faltó o cambió. Los hits sin un push del mismo nombre también se validan con el plan."),
+    termos: ['/g/collect', '/mp/collect', 'GA4 ✓', 'GA4 ≠', t("sem hit", "no hit", "sin hit")],
+  },
+  {
+    titulo: t("Olha além do GA4", "Look beyond GA4", "Revisa otras plataformas"),
+    texto:
+      t("Reconhece Google Ads, remarketing, Floodlight, Consent Mode e endpoints first-party de GTM Server-Side. Entre as ferramentas de mídia, cobre Meta Pixel e TikTok Pixel com a API de conversões, com a checagem de duplicidade por event_id.", "Check Google Ads, remarketing, Floodlight, Consent Mode and first-party endpoints for server-side GTM. Compare Meta Pixel and TikTok Pixel with their conversions APIs and check for duplicate event_id values.", "Reconoce Google Ads, remarketing, Floodlight, Consent Mode y endpoints propios de GTM del lado del servidor. Compara Meta Pixel y TikTok Pixel con sus API de conversiones y revisa duplicados por event_id."),
+    termos: ['Google Ads', 'Floodlight', 'Consent Mode', 'Meta Pixel', 'TikTok Pixel', 'UET', 'Pinterest', 'Snap', 'LinkedIn', 'Reddit'],
+  },
+  {
+    titulo: t("Explica o que cada alerta quer dizer", "Understand each warning", "Entiende cada alerta"),
+    texto:
+      t("Embaixo de cada push e de cada hit há uma caixa com o que o apontamento significa, por que importa e como corrigir. Dado pessoal vira aviso de LGPD, nunca erro, e o que a extensão guarda passa por máscara.", "Under each push or hit, see what the finding means, why it matters and how to fix it. Personal data triggers an LGPD warning, never an error. The extension masks sensitive values before storing them.", "Debajo de cada push o hit verás qué significa el aviso, por qué importa y cómo corregirlo. Los datos personales generan un aviso de LGPD, nunca un error. La extensión oculta los valores sensibles antes de guardarlos."),
+    termos: [t("glossário", "glossary", "glosario"), t("aviso LGPD", "LGPD warning", "aviso LGPD"), 'HTTP 204', t("consentimento", "consent", "consentimiento")],
+  },
+  {
+    titulo: t("Mostra erros e falhas de coleta", "Find errors and missing data", "Detecta errores de recopilación"),
+    texto:
+      t("Registra erros de console e de script, promessas rejeitadas, recursos que não carregaram, falhas de fetch e XHR e cliques, com o que aconteceu até 3,5 segundos depois. Um hit bloqueado deixa o push em alerta.", "Track console and script errors, rejected promises, missing resources and failed fetch and XHR requests. Review what happens for 3.5 seconds after a click. A blocked hit flags the associated push.", "Registra errores de consola y de scripts, promesas rechazadas, recursos sin cargar y fallos de fetch y XHR. Revisa lo que ocurre hasta 3,5 segundos después de cada clic. Un hit bloqueado genera una alerta en el push."),
+    termos: ['console.error', 'fetch', 'XHR', t("cliques", "clicks", "clics"), t("hit bloqueado", "blocked hit", "hit bloqueado")],
+  },
+  {
+    titulo: t("Entrega evidência para o chamado", "Share evidence in a support ticket", "Adjunta pruebas al informe"),
+    texto:
+      t("O painel abre no popup, na lateral, numa aba ou no DevTools. Dá para copiar o dataLayer.push inteiro, copiar a evidência de um registro, exportar sessões em JSON e comparar duas sessões, por exemplo antes e depois de um deploy.", "Open the panel in a popup, sidebar, tab or DevTools. Copy a dataLayer.push or a single record, export sessions as JSON and compare two sessions, for example before and after a release.", "Abre el panel en una ventana emergente, la barra lateral, una pestaña o DevTools. Copia un dataLayer.push o un registro, exporta sesiones en JSON y compara dos sesiones, por ejemplo antes y después de una actualización."),
+    termos: [t("Copiar evidência", "Copy evidence", "Copiar pruebas"), t("Comparar", "Compare", "Comparar"), t("Exportar JSON", "Export JSON", "Exportar JSON"), t("Busca", "Search", "Búsqueda"), t("tema claro e escuro", "light and dark modes", "tema claro y oscuro")],
+  },
+];
+
+const passos = [
+  {
+    t: t("Carregue a extensão no navegador", "Load the extension in your browser", "Carga la extensión en el navegador"),
+    p: t("Ainda não há versão na loja. Hoje ela é instalada sem compactação: abra o endereço de extensões, ligue o modo do desenvolvedor e escolha a pasta que tem o manifest.json.", "It’s not in the stores yet. Open your extensions page, turn on Developer mode, choose Load unpacked and select the folder containing manifest.json.", "Aún no está en las tiendas. Abre la página de extensiones, activa el modo de desarrollador, elige Cargar descomprimida y selecciona la carpeta que contiene manifest.json."),
+    cod: ['chrome://extensions', 'edge://extensions'],
+  },
+  {
+    t: t("Abra o site e recarregue", "Open your site and reload", "Abre el sitio y vuelve a cargarlo"),
+    p: t("Abas já abertas são reconectadas sozinhas. Para ver a linha do tempo desde a carga da página, dê um F5 antes de começar o teste.", "Open tabs reconnect automatically. Press F5 before testing to see the timeline from the initial page load.", "Las pestañas abiertas se vuelven a conectar solas. Pulsa F5 antes de la prueba para ver la cronología desde la carga inicial."),
+  },
+  {
+    t: t("Abra o painel", "Open the panel", "Abre el panel"),
+    p: t("Clique no ícone para ver o resumo no popup e use Abrir painel ou Abrir em aba. No DevTools (F12) aparece a aba Validador GA4, presa à aba inspecionada.", "Click the extension icon to see a summary, then open the panel or a new tab. DevTools (F12) also has a Validador GA4 tab linked to the inspected page.", "Haz clic en el icono para ver el resumen y abre el panel o una pestaña nueva. En DevTools (F12) encontrarás la pestaña Validador GA4 vinculada a la página inspeccionada."),
+  },
+  {
+    t: t("Leia a linha do tempo", "Read the timeline", "Consulta la cronología"),
+    p: t("Cada push vem com o hit que saiu depois dele. Clique numa linha para ver o código, o que o GA4 recebeu e a conferência chave a chave.", "Each push appears with the hit that followed it. Select a row to see the code, the data GA4 received and a key-by-key comparison.", "Cada push aparece con el hit que salió después. Selecciona una fila para ver el código, los datos que recibió GA4 y la comparación clave por clave."),
+  },
+];
+
+const perguntas = [
+  {
+    q: t("Ela já está na loja do Chrome ou do Edge?", "Is it available in the Chrome or Edge store?", "¿Está en las tiendas de Chrome o Edge?"),
+    a: t("Ainda não. Hoje ela é de uso interno e é carregada sem compactação, com o modo do desenvolvedor ligado. A versão para o público está em preparação pela PHMR Tech Solutions.", "Not yet. We currently load it unpacked for internal use with Developer mode enabled. PHMR Tech Solutions is preparing a public version.", "Aún no. Por ahora es de uso interno y se carga descomprimida con el modo de desarrollador activo. PHMR Tech Solutions prepara la versión pública."),
+  },
+  {
+    q: t("Ela muda alguma coisa na minha página?", "Does it change my page?", "¿Modifica mi página?"),
+    a: t("Por padrão, não: só observa. O push, o fetch, o sendBeacon e o XHR originais são chamados primeiro, do mesmo jeito. Há ações que você pede com um clique: o Testar instalação, que põe uma tag temporária só na aba escolhida, e o Disparar na página, que coloca comandos no dataLayer de verdade, com confirmação na primeira vez.", "By default it only observes. The original push, fetch, sendBeacon and XHR calls run first, unchanged. Two actions require your input. Test installation adds a temporary tag to the selected tab and Fire on page sends real dataLayer commands, with confirmation the first time.", "De forma predeterminada solo observa. Las llamadas originales a push, fetch, sendBeacon y XHR se ejecutan primero y sin cambios. Probar instalación añade una etiqueta temporal a la pestaña que elijas y Disparar en la página ejecuta comandos reales en el dataLayer, con confirmación la primera vez."),
+  },
+  {
+    q: t("Os dados da minha navegação saem do computador?", "Does browsing data leave my computer?", "¿Salen del equipo mis datos de navegación?"),
+    a: t("O que ela captura fica no armazenamento do próprio navegador, sem servidor e sem telemetria. A rede que ela mesma usa é o download da planilha do plano. Algumas consultas opcionais, como DNS e PageSpeed, só acontecem com o seu clique e com a permissão do navegador.", "Captured data stays in browser storage, with no server or telemetry. The extension downloads the plan spreadsheet. Optional DNS and PageSpeed checks only run when you request them and grant browser permission.", "Las capturas se guardan en el navegador, sin servidor ni telemetría. La extensión descarga la hoja del plan. Las consultas opcionales de DNS y PageSpeed solo se ejecutan si las solicitas y das permiso en el navegador."),
+  },
+  {
+    q: t("De onde vem o plano de mensuração?", "Where does the measurement plan come from?", "¿De dónde sale el plan de medición?"),
+    a: t("De uma planilha do Google lida com o login que já está no navegador, a cada 5 minutos por padrão, ou de um arquivo validation-plan.json importado nas Opções. Até a primeira leitura vale um plano embutido. As abas esperadas da planilha são Eventos, Evento × Parâmetro, Parâmetros e Valores aceitos.", "The extension reads a Google sheet using your browser session every five minutes by default. You can also import validation-plan.json in Options. It uses a built-in plan until the first read. The expected sheet names are Eventos, Evento × Parâmetro, Parâmetros and Valores aceitos.", "La extensión lee una hoja de Google con tu sesión del navegador cada cinco minutos de forma predeterminada. También puedes importar validation-plan.json en Opciones. Hasta la primera lectura usa un plan integrado. Las pestañas deben llamarse Eventos, Evento × Parâmetro, Parâmetros y Valores aceitos."),
+  },
+  {
+    q: t("Ela confirma que o evento apareceu no GA4?", "Does it confirm the event appeared in GA4?", "¿Confirma que el evento apareció en GA4?"),
+    a: t("Não. HTTP 200 ou 204 quer dizer que o coletor aceitou a requisição. Consentimento, filtros e processamento ainda podem descartar o evento, então a confirmação é no DebugView ou no Tempo real do GA4. O que o servidor entrega ao Google (GTM Server-Side) também não passa pelo navegador.", "No. HTTP 200 or 204 means the collector accepted the request. Consent settings, filters or processing can still discard the event. Check GA4 DebugView or Realtime. Server-side GTM requests to Google also bypass the browser.", "No. HTTP 200 o 204 significa que el recolector aceptó la solicitud. El consentimiento, los filtros o el procesamiento aún pueden excluir el evento. Compruébalo en DebugView o Tiempo real de GA4. Los envíos de GTM desde el servidor a Google tampoco pasan por el navegador."),
+  },
+  {
+    q: t("Funciona em outros navegadores?", "Does it support other browsers?", "¿Es compatible con otros navegadores?"),
+    a: t("O pacote é para Chrome e Edge, no formato Manifest V3. Firefox e Safari não fazem parte da documentação.", "The Manifest V3 package is for Chrome and Edge. Firefox and Safari are not covered in the documentation.", "El paquete Manifest V3 es para Chrome y Edge. La documentación no incluye Firefox ni Safari."),
+  },
+  {
+    q: t("Isso é um produto do Google?", "Is this a Google product?", "¿Es un producto de Google?"),
+    a: t("Não. O Validador GA4 é uma ferramenta da PHMR Tech Solutions. O nome GA4 está ali só para dizer com o que ela trabalha.", "No. PHMR Tech Solutions develops Validador GA4. The name GA4 identifies the platform it checks.", "No. Validador GA4 es una herramienta de PHMR Tech Solutions. El nombre GA4 identifica la plataforma que comprueba."),
+  },
+];
+---
+
+<Base lang={idioma === "pt" ? "pt-BR" : idioma} alternates={inicio}
+  title={t("Validador GA4 | Confira o tagueamento do GA4 no navegador", "Validador GA4 | Check GA4 tagging in your browser", "Validador GA4 | Revisa el etiquetado de GA4 en el navegador")}
+  description={t("Extensão para Chrome e Edge que confere o tagueamento do GA4: dataLayer, hits e plano de mensuração. Em desenvolvimento, ainda sem versão pública.", "Chrome and Edge extension to check GA4 tags, the dataLayer and hits against your measurement plan. In development.", "Extensión para Chrome y Edge que revisa el etiquetado de GA4, el dataLayer y los hits según tu plan de medición. En desarrollo.")}
+>
+  <Cabecalho slot="topo" />
+
+  <section class="hero" aria-labelledby="titulo-hero" id="inicio">
+    <div class="miolo">
+      <div class="hero-texto-bloco">
+        <h1 id="titulo-hero">{t("Confira o que a página mandou para o GA4", "See what your page sent to GA4", "Comprueba qué envió tu página a GA4")}</h1>
+        <p class="hero-texto">
+          {t("Extensão para Chrome e Edge que captura o dataLayer, decodifica os hits e compara cada evento com o plano de mensuração. Para quem implementa ou revisa tagueamento.", "A Chrome and Edge extension that captures the dataLayer, decodes hits and compares each event with your measurement plan. Built for anyone who sets up or reviews tags.", "Una extensión para Chrome y Edge que captura el dataLayer, decodifica los hits y compara cada evento con el plan de medición. Para quienes implementan o revisan el etiquetado.")}
+        </p>
+        <div class="hero-acoes">
+          <button type="button" class="btn btn-primario" data-abrir="dlg-instalar">{t("Instalar no Chrome ou Edge", "Install on Chrome or Edge", "Instalar en Chrome o Edge")}</button>
+          <a class="btn btn-secundario" href="#o-que-faz">{t("Ver o que ela faz", "Explore the features", "Ver las funciones")}</a>
+        </div>
+      </div>
+      <Mesa />
+    </div>
+  </section>
+
+  <section class="secao" id="o-que-faz" aria-labelledby="titulo-faz">
+    <div class="miolo">
+      <h2 class="titulo-secao" id="titulo-faz">{t("O que ela faz", "What it does", "Qué hace")}</h2>
+      <p class="texto-secao">
+        {t("Para analistas de dados, desenvolvedores e QA. Ela mostra, evento a evento, o que o site empurrou, o que saiu pela rede e onde os dois não batem.", "For data analysts, developers and QA teams. See what the site pushed, what went over the network and where they differ, event by event.", "Para analistas de datos, desarrolladores y equipos de pruebas. Compara, evento por evento, los datos del sitio con lo que salió por la red y detecta diferencias.")}
+      </p>
+      <div class="grupos">
+        {
+          grupos.map((g, i) => (
+            <article class="grupo" data-reveal style={`--i:${i % 2}`}>
+              <h3>{g.titulo}</h3>
+              <div>
+                <p>{g.texto}</p>
+                <ul class="termos" aria-label={t("Termos relacionados", "Related terms", "Términos relacionados")}>
+                  {g.termos.map((t) => <li><code>{t}</code></li>)}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="secao fundo-faixa" id="como-usar" aria-labelledby="titulo-usar">
+    <div class="miolo passos-grade">
+      <div>
+        <h2 class="titulo-secao" id="titulo-usar">{t("Como usar", "How to use it", "Cómo se usa")}</h2>
+        <p class="texto-secao">{t("Os passos de hoje, enquanto não existe um jeito público de instalar.", "Follow these steps while public installation is unavailable.", "Sigue estos pasos mientras preparamos la instalación pública.")}</p>
+      </div>
+      <ol class="passos">
+        {
+          passos.map((p, i) => (
+            <li class="passo" data-reveal style={`--i:${i}`}>
+              <h3>{p.t}</h3>
+              <p>{p.p}</p>
+              {p.cod && (
+                <p class="passo-cod">
+                  {p.cod.map((c) => <code>{c}</code>)}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="privacidade" aria-labelledby="titulo-priv">
+    <div class="miolo">
+      <h2 class="titulo-secao" id="titulo-priv">{t("O que fica no navegador e o que ela não vê", "What stays in the browser and what the extension can’t see", "Qué queda en el navegador y qué queda fuera de su alcance")}</h2>
+      <div class="tres">
+        <div data-reveal style="--i:0">
+          <h3>{t("Fica no navegador", "Stored in the browser", "En el navegador")}</h3>
+          <p>
+            {t("A captura é gravada no armazenamento do próprio navegador. Não há servidor da ferramenta, telemetria, código remoto nem bibliotecas de terceiros dentro da extensão. CPF, e-mail, telefone e token passam por máscara antes de serem guardados.", "Captures stay in browser storage. The extension has no server, telemetry, remote code or third-party libraries. Brazilian tax IDs (CPF), email addresses, phone numbers and tokens are masked before storage.", "Las capturas se guardan en el navegador. La extensión no tiene servidor, telemetría, código remoto ni bibliotecas de terceros. El CPF brasileño, el correo, el teléfono y los tokens se ocultan antes de guardarlos.")}
+          </p>
+        </div>
+        <div data-reveal style="--i:1">
+          <h3>{t("Só com o seu clique", "Only when you ask", "Solo cuando lo solicitas")}</h3>
+          <p>
+            {t("A planilha do plano é baixada com o seu login do Google. Consultas de DNS (SPF e DMARC) e notas do PageSpeed só acontecem quando você pede, depois que o navegador pede a permissão. O pacote também pede acesso a todos os sites, e o navegador mostra esse pedido na instalação.", "The plan spreadsheet downloads using your Google session. DNS checks (SPF and DMARC) and PageSpeed scores require your request and browser permission. During installation, the browser also shows a request for access to all sites.", "La hoja del plan se descarga con tu sesión de Google. Las consultas de DNS (SPF y DMARC) y PageSpeed requieren tu solicitud y permiso en el navegador. Al instalar, el navegador también muestra la solicitud de acceso a todos los sitios.")}
+          </p>
+        </div>
+        <div data-reveal style="--i:2">
+          <h3>{t("Fora do alcance dela", "Outside its reach", "Fuera de su alcance")}</h3>
+          <p>
+            {t("O que o servidor entrega ao Google, à Meta ou ao TikTok não passa pelo navegador, então a deduplicação é sempre provável. A ligação entre um push e um hit é inferida, e a confirmação final do evento é no DebugView ou no Tempo real do GA4.", "Server requests to Google, Meta or TikTok bypass the browser, so duplicate detection is an estimate. The extension infers which hit came from which push. Confirm the event in GA4 DebugView or Realtime.", "Los envíos del servidor a Google, Meta o TikTok no pasan por el navegador. La detección de duplicados es una estimación y la relación entre push y hit se deduce. Confirma el evento en DebugView o Tiempo real de GA4.")}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao fundo-faixa" id="requisitos" aria-labelledby="titulo-req">
+    <div class="miolo req-grade">
+      <div>
+        <h2 class="titulo-secao" id="titulo-req">{t("Requisitos", "Requirements", "Requisitos")}</h2>
+      </div>
+      <dl class="req">
+        <div>
+          <dt>{t("Navegador", "Browser", "Navegador")}</dt>
+          <dd>{t("Google Chrome 116 ou mais novo, ou Microsoft Edge recente. O mesmo pacote Manifest V3 roda nos dois.", "Google Chrome 116 or later or a recent version of Microsoft Edge. The same Manifest V3 package runs on both.", "Google Chrome 116 o posterior o una versión reciente de Microsoft Edge. Ambos usan el mismo paquete Manifest V3.")}</dd>
+        </div>
+        <div>
+          <dt>{t("Instalação", "Installation", "Instalación")}</dt>
+          <dd>{t("Modo do desenvolvedor ligado, para carregar a extensão sem compactação.", "Enable Developer mode to load the unpacked extension.", "Activa el modo de desarrollador para cargar la extensión descomprimida.")}</dd>
+        </div>
+        <div>
+          <dt>{t("Plano pela planilha", "Spreadsheet plan", "Plan en una hoja de cálculo")}</dt>
+          <dd>{t("Estar logado no Google, no mesmo navegador, com uma conta que abre a planilha.", "Sign in to Google in the same browser with an account that can open the sheet.", "Inicia sesión en Google en el mismo navegador con una cuenta que tenga acceso a la hoja.")}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="secao" id="perguntas" aria-labelledby="titulo-perg">
+    <div class="miolo">
+      <h2 class="titulo-secao" id="titulo-perg">{t("Dúvidas", "FAQ", "Preguntas frecuentes")}</h2>
+      <div class="perguntas">
+        {
+          perguntas.map((p) => (
+            <details class="pergunta">
+              <summary>
+                <span>{p.q}</span>
+                <Fragment set:html={seta} />
+              </summary>
+              <div class="pergunta-resposta">
+                <p>{p.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="miolo" aria-labelledby="titulo-final">
+    <div class="chamada" data-reveal>
+      <h2 id="titulo-final">{t("Quer testar quando sair?", "Want to try it when it’s available?", "¿Quieres probarla cuando esté disponible?")}</h2>
+      <p>
+        {t("Hoje a extensão é de uso interno, e a versão para o público está em preparação. Este botão explica onde as coisas estão.", "The extension is currently for internal use. We’re preparing the public version. Select the button for release information.", "Por ahora, la extensión es de uso interno. Estamos preparando la versión pública. Pulsa el botón para conocer su estado.")}
+      </p>
+      <button type="button" class="btn btn-primario" data-abrir="dlg-instalar">{t("Instalar no Chrome ou Edge", "Install on Chrome or Edge", "Instalar en Chrome o Edge")}</button>
+    </div>
+  </section>
+
+  <Rodape slot="rodape" />
+  <Dialogos />
+</Base>

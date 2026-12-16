@@ -1,0 +1,120 @@
+---
+import Legal from '@/layouts/Legal.astro';
+---
+
+<Legal
+  idioma="es"
+  title="Política de privacidad | Validador GA4"
+  description="Política de privacidad de la extensión Validador GA4. Consulta qué lee, dónde guarda los datos, qué no hace y qué información sale del navegador solo al usar una función."
+  titulo="Política de privacidad de Validador GA4"
+  meta="Vigente desde el 18 de noviembre de 2026 · Versión de la extensión 2.0.0"
+  alternates={{ pt: '/privacidade/', en: '/en/privacy/', es: '/es/privacidad/' }}
+>
+  <section class="legal-resumo" aria-labelledby="resumen">
+    <h2 id="resumen">Resumen</h2>
+    <ul>
+      <li>Todo lo que captura la extensión se procesa y guarda en tu navegador.</li>
+      <li>La extensión no envía nada por iniciativa propia a PHMR Tech Solutions ni a terceros.</li>
+      <li>No hay servidor de PHMR, cuenta, seguimiento, anuncios, venta de datos ni código remoto.</li>
+      <li>Solo sale información del navegador cuando usas alguna de las funciones que se enumeran en la sección 4.</li>
+    </ul>
+  </section>
+
+  <h2>1. Quién es responsable y cómo contactarnos</h2>
+  <p>
+    Validador GA4 es una extensión para Chrome y Edge de PHMR Tech Solutions. Si tienes preguntas sobre esta política, escribe a{" "}
+    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
+  </p>
+
+  <h2>2. Qué lee la extensión</h2>
+  <p>La extensión lee los siguientes datos en la pestaña donde la usas.</p>
+  <ul>
+    <li>Lo que el sitio coloca en <code>dataLayer</code> y en <code>gtag</code>.</li>
+    <li>Las solicitudes que el navegador envía a Google (GA4, Google Ads, GTM) y a plataformas de publicidad como Meta, TikTok, LinkedIn, Pinterest, Snapchat, Microsoft/Bing, X y Reddit.</li>
+    <li>Los clics y errores de la página.</li>
+    <li>Información técnica del sitio, como las tecnologías detectadas y los encabezados técnicos permitidos.</li>
+  </ul>
+  <p>El único fin de esta lectura es comprobar el etiquetado del sitio.</p>
+
+  <h2>3. Dónde se guardan los datos y cómo se tratan</h2>
+  <p>
+    Todo se procesa y guarda localmente en tu navegador, en <code>chrome.storage.local</code>. Antes de guardar los datos, la extensión enmascara los datos personales que reconoce, como CPF, correo electrónico, teléfono, tokens, identificadores y datos de usuario de Google.
+  </p>
+  <p>
+    De forma predeterminada, guarda hasta 20 000 registros por sesión y hasta 300 sesiones. Puedes borrar las sesiones guardadas en cualquier momento. Al desinstalar la extensión, se elimina todo.
+  </p>
+
+  <h2>4. Qué información sale del navegador solo cuando usas una función</h2>
+  <p>
+    La extensión no tiene telemetría. No envía nada por iniciativa propia a PHMR Tech Solutions ni a terceros. No hay servidor de PHMR, cuenta de usuario, seguimiento, anuncios, venta de datos ni código remoto.
+  </p>
+  <p>
+    Lo que se describe a continuación solo ocurre cuando activas la función correspondiente en el panel de la extensión.
+  </p>
+  <ul>
+    <li>
+      <strong>Hoja de cálculo del plan de medición (Google Sheets).</strong> Si ingresas la dirección de tu hoja de cálculo, la extensión la lee mediante una exportación .xlsx con tu sesión de Google en el navegador. Mientras la sincronización esté activa, la lectura se repite automáticamente cada 30 minutos de forma predeterminada. Puedes ajustar ese intervalo. No se escribe nada en la hoja de cálculo.
+    </li>
+    <li>
+      <strong>DNS (<code>dns.google</code>).</strong> Envía el dominio del sitio abierto para leer los registros SPF y DMARC.
+    </li>
+    <li>
+      <strong>CNPJ (<code>brasilapi.com.br</code>).</strong> Envía el CNPJ encontrado en la página para mostrar datos públicos de la empresa.
+    </li>
+    <li>
+      <strong>CVM (<code>dados.cvm.gov.br</code>).</strong> Descarga el archivo público anual de empresas que cotizan en bolsa y busca el CNPJ dentro del navegador. No se envía ningún CNPJ.
+    </li>
+    <li>
+      <strong>PageSpeed (<code>www.googleapis.com</code>).</strong> Envía la URL de la página y tu clave de API, si la proporcionas, para que Google mida el rendimiento.
+    </li>
+    <li>
+      <strong>Certificado SSL.</strong> Con el permiso opcional de «depurador», que concedes con un clic, la extensión activa el depurador del navegador únicamente mientras lee el certificado de la pestaña.
+    </li>
+    <li>
+      <strong>Pruebas que solicitas («Probar instalación» y «Activar en la página»).</strong> Estas funciones insertan temporalmente en la página de la pestaña un script de Google Tag Manager o de gtag, o comandos en <code>dataLayer</code>. Así, el propio sitio envía datos a Google como lo haría normalmente.
+    </li>
+  </ul>
+  <p>
+    Estos servicios tienen sus propias políticas. Consulta las políticas de privacidad de <a href="https://policies.google.com/privacy" rel="noopener">Google</a>, <a href="https://brasilapi.com.br/" rel="noopener">BrasilAPI</a> y <a href="https://www.gov.br/cvm/pt-br" rel="noopener">CVM</a>.
+  </p>
+
+  <h2>5. Qué permisos solicita la extensión y por qué</h2>
+  <ul>
+    <li><strong>Acceso a todos los sitios.</strong> Permite registrar el <code>dataLayer</code> desde el inicio de la carga en cualquier sitio que audites. Este permiso no modifica la página.</li>
+    <li><strong>Lectura de solicitudes de red.</strong> Permite únicamente leer lo que el navegador envía a Google y a las plataformas de publicidad.</li>
+    <li><strong>Almacenamiento local.</strong> Guarda las sesiones y opciones en el navegador.</li>
+    <li><strong>Panel lateral.</strong> Muestra el panel junto a la página.</li>
+    <li><strong>Pestañas.</strong> Identifica la pestaña en la que estás usando la extensión.</li>
+    <li><strong>Scripts.</strong> Ejecuta la captura en la página.</li>
+    <li><strong>Alarmas.</strong> Repiten la lectura de la hoja de cálculo mientras la sincronización está activa.</li>
+    <li><strong>Depurador (opcional).</strong> Solo se usa para leer el certificado SSL, como se describe en la sección 4.</li>
+  </ul>
+
+  <h2>6. Tus datos, la LGPD y tu responsabilidad</h2>
+  <p>
+    PHMR Tech Solutions no trata datos personales de quienes usan la extensión a través de ella. Todo permanece en tu navegador y PHMR no recibe nada.
+  </p>
+  <p>
+    Cuando auditas un sitio, eres responsable del uso que haces de los datos que ves en él. Si la captura incluye datos personales de los visitantes del sitio, la extensión enmascara los que reconoce antes de guardarlos. Es tu responsabilidad tratar con cuidado los que queden.
+  </p>
+  <p>
+    Los datos tratados por Validador GA4 se rigen por la Política de Datos de Usuario de Chrome Web Store, incluidos los requisitos de Uso Limitado. Se usan únicamente para comprobar el etiquetado, permanecen en tu navegador y no se venden ni se usan para publicidad, análisis de crédito o préstamos.
+  </p>
+
+  <h2>7. Este sitio</h2>
+  <p>
+    Este sitio, <code>validador-ga4.phmr.com.br</code>, es la página de presentación de la extensión. No utiliza cookies ni herramientas de análisis. La única información que guarda en el almacenamiento local de tu navegador es tu preferencia entre el tema claro y el oscuro. Esa información permanece en tu dispositivo.
+  </p>
+
+  <h2>8. Cambios en esta política</h2>
+  <p>
+    Si esta política cambia, la nueva versión se publicará en esta página con la fecha de entrada en vigor actualizada.
+  </p>
+
+  <h2>9. Contacto</h2>
+  <p>
+    Puedes escribir a PHMR Tech Solutions a{" "}
+    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
+  </p>
+  <p>Consulta también los <a href="/es/terminos/">Términos de uso</a>.</p>
+</Legal>

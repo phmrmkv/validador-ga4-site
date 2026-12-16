@@ -1,0 +1,41 @@
+---
+import { inicio, nomes, idiomaDaPagina, tradutor, type Rotas, type Idioma } from '@/idiomas';
+interface Props { rotas?: Rotas }
+const { rotas = inicio } = Astro.props;
+const atual = idiomaDaPagina(Astro.url);
+const t = tradutor(Astro.url);
+---
+<nav class="idiomas" aria-label={t('Idioma','Language','Idioma')}>
+  {(Object.keys(inicio) as Idioma[]).map(id => (
+    <a href={rotas[id]} lang={id === 'pt' ? 'pt-BR' : id} hreflang={id === 'pt' ? 'pt-BR' : id}
+       title={nomes[id]} aria-label={nomes[id]} aria-current={id === atual ? 'page' : undefined}>{id.toUpperCase()}</a>
+  ))}
+</nav>
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.idiomas a');
+  const atualizar = () => links.forEach(link => {
+    link.search = location.search;
+    link.hash = location.hash;
+  });
+  atualizar();
+  window.addEventListener('hashchange', atualizar);
+  const chave = 'ga4-posicao-idioma';
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    try { sessionStorage.setItem(chave, JSON.stringify([link.pathname, scrollY])); } catch {}
+  }));
+  try {
+    const [destino, y] = JSON.parse(sessionStorage.getItem(chave) ?? '[]');
+    sessionStorage.removeItem(chave);
+    if (destino === location.pathname && !location.hash && Number.isFinite(y)) {
+      window.addEventListener('load', () => requestAnimationFrame(() => scrollTo({top: y, behavior: 'instant'})), {once:true});
+    }
+  } catch {}
+</script>
+<style>
+  .idiomas {display:flex;align-items:center;border:1px solid var(--borda);border-radius:2rem;padding:2px;}
+  .idiomas a {display:grid;place-items:center;min-width:2.1rem;min-height:2.1rem;color:var(--tinta);font-size:.79rem;font-weight:650;text-decoration:none;border-radius:2rem}
+  .idiomas a:hover,.idiomas a:focus-visible {text-decoration:underline}
+  .idiomas [aria-current] {color:var(--sobre-carmim);background:var(--carmim)}
+  @media(max-width:480px){.idiomas a{min-width:1.85rem;min-height:2rem}}
+</style>

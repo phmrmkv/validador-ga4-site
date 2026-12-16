@@ -1,17 +1,19 @@
 ---
+import { tradutor } from '@/idiomas';
+const t = tradutor(Astro.url);
 const x = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
 ---
 
 <dialog class="dlg" id="dlg-instalar" aria-labelledby="dlg-instalar-titulo" data-dlg>
-  <button type="button" class="dlg-fechar" aria-label="Fechar" data-fechar set:html={x} />
+  <button type="button" class="dlg-fechar" aria-label={t("Fechar", "Close", "Cerrar")} data-fechar set:html={x} />
   <div class="dlg-corpo">
-    <h2 id="dlg-instalar-titulo">A extensão ainda não está publicada</h2>
+    <h2 id="dlg-instalar-titulo">{t("A extensão ainda não está publicada", "The extension hasn’t been released yet", "La extensión aún no está publicada")}</h2>
     <p>
-      Hoje o Validador GA4 é de uso interno. A versão para o público está em preparação pela PHMR Tech Solutions e ainda não está na loja do Chrome nem na do Edge.
+      {t("Hoje o Validador GA4 é de uso interno. A versão para o público está em preparação pela PHMR Tech Solutions e ainda não está na loja do Chrome nem na do Edge.", "Validador GA4 is currently for internal use. PHMR Tech Solutions is preparing a public version. It’s not available in the Chrome or Edge stores yet.", "Por ahora, Validador GA4 es de uso interno. PHMR Tech Solutions prepara la versión pública, que aún no está disponible en las tiendas de Chrome o Edge.")}
     </p>
-    <p>Quando ela sair, este botão passa a levar até a instalação.</p>
+    <p>{t("Quando ela sair, este botão passa a levar até a instalação.", "Once it’s available, this button will take you to the installation page.", "Cuando esté disponible, este botón te llevará a la página de instalación.")}</p>
     <div class="dlg-acoes">
-      <button type="button" class="btn btn-primario" data-fechar>Entendi</button>
+      <button type="button" class="btn btn-primario" data-fechar>{t("Entendi", "Got it", "Entendido")}</button>
     </div>
   </div>
 </dialog>

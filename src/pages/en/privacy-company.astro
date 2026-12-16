@@ -7,7 +7,7 @@ import Legal from '@/layouts/Legal.astro';
   title="Privacy policy for the company version | Validador GA4"
   description="Privacy policy for the company version of Validador GA4: sign-in with a Google account, access control and internal usage measurement on a PHMR server."
   titulo="Validador GA4 · Company privacy policy"
-  meta="Effective November 19, 2026 · Extension version: 2.2.0"
+  meta="Updated November 19, 2026 · Extension version: 2.2.0"
   alternates={{ pt: '/privacidade-empresa/', en: '/en/privacy-company/' }}
 >
   <section class="legal-resumo" aria-labelledby="summary">
@@ -16,6 +16,7 @@ import Legal from '@/layouts/Legal.astro';
       <li>This policy applies only to the company version of Validador GA4. The public version has its own policy, which does not change.</li>
       <li>To sign in, you use your corporate Google account. We receive your name and email address. We never see your password.</li>
       <li>We send to the PHMR server which extension features you use and on which sites (the site name only) you ran a validation.</li>
+      <li>If you click “Suggest for the plan”, we send the event, parameter, value, meaning and screen path to the server for an administrator to review and record in the plan spreadsheet. This happens only when you click, and only administrators can see this information.</li>
       <li>We never send the contents of the <code>dataLayer</code>, the page requests, full addresses, page content or your spreadsheet.</li>
       <li>Only administrators see this data. Usage events are deleted after 180 days.</li>
     </ul>
@@ -44,6 +45,7 @@ import Legal from '@/layouts/Legal.astro';
         <li>extension error (a code only).</li>
       </ul>
     </li>
+    <li><strong>Plan suggestions</strong> are sent only when you click “Suggest for the plan”. They include the event name, parameter, suggested value (with personal data already masked), the meaning you enter and the screen path (without the full address or query parameters), along with your email address and team. If you are an administrator, we also record who approved or rejected the suggestion and when.</li>
     <li>Each event comes with the date and time, the extension version and the browser (Chrome or Edge).</li>
     <li>The dates the access was created, approved and last used, and who approved it.</li>
   </ul>
@@ -82,6 +84,7 @@ import Legal from '@/layouts/Legal.astro';
   <h2>6. How long we keep it</h2>
   <ul>
     <li><strong>Usage events:</strong> 180 days. After that, they are deleted automatically.</li>
+    <li><strong>Plan suggestions.</strong> We keep them as long as they are useful for review and for keeping a record of what was added to the spreadsheet. If you request deletion, we remove your email address from the suggestions.</li>
     <li><strong>Sign-in sessions:</strong> up to 30 days after they expire or are ended.</li>
     <li><strong>Profile (name, email address, team, access status):</strong> while you have access. If you ask for deletion, we delete it.</li>
     <li>The server has a daily backup, kept for up to 7 days, plus a weekly backup from the hosting provider. Deleted data disappears from these backups when they expire.</li>
@@ -90,7 +93,7 @@ import Legal from '@/layouts/Legal.astro';
 
   <h2>7. Who has access</h2>
   <p>
-    Only PHMR administrators, through the administration panel, which requires signing in with an authorized Google account. Administrator actions (approve, block, change team, export, delete) are logged. The data is not shared with your company unless the law requires it or you authorize it.
+    Only PHMR administrators can access the data through the administration panel and, for plan suggestions, through the “Suggestions” tab in the extension. Access requires signing in with an authorized Google account. Administrator actions (approve, block, change team, export, delete) are logged. The data is not shared with your company unless the law requires it or you authorize it.
   </p>
 
   <h2>8. Your rights</h2>

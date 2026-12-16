@@ -1,6 +1,8 @@
 ---
 // "Mesa de conferência": ILUSTRAÇÃO em código (eventos de exemplo, domínio exemplo.com.br).
 // À esquerda o push do dataLayer, à direita o hit decodificado; a linha liga o que confere e uma chave diverge.
+import { tradutor } from '@/idiomas';
+const t = tradutor(Astro.url);
 const linhas = [
   { esq: "event: 'purchase'", dir: 'en=purchase', ok: true },
   { esq: "transaction_id: 'T-1001'", dir: 'ep.transaction_id=T-1001', ok: true },
@@ -11,7 +13,7 @@ const linhas = [
 
 <figure class="mesa" aria-labelledby="mesa-legenda">
   <div class="mesa-topo">
-    <span class="mesa-rotulo">Ilustração</span>
+    <span class="mesa-rotulo">{t('Ilustração','Illustration','Ejemplo')}</span>
     <span class="mesa-ctx">exemplo.com.br</span>
   </div>
   <div class="mesa-cabeca" aria-hidden="true">
@@ -32,7 +34,7 @@ const linhas = [
               ) : (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 9h12M6 15h12"></path></svg>
               )}
-              <span class="sr-only">{l.ok ? 'confere' : 'diverge'}</span>
+              <span class="sr-only">{l.ok ? t("confere", "matches", "coincide") : t("diverge", "mismatch", "no coincide")}</span>
             </span>
           </code>
         </li>
@@ -40,16 +42,17 @@ const linhas = [
     }
   </ol>
   <div class="mesa-alerta" role="note">
-    <p class="alerta-titulo">Número que chegou como texto</p>
+    <p class="alerta-titulo">{t("Número que chegou como texto", "A number sent as text", "Un número enviado como texto")}</p>
     <p>
-      O push mandou <code>value</code> entre aspas e o hit levou <code>ep.value</code> em vez de <code>epn.value</code>. O GA4 pode não somar isso como receita. Corrija no dataLayer (número, sem aspas) ou na variável do GTM.
+      {t('O push mandou','The push sent','El push envió')} <code>value</code> {t('entre aspas e o hit levou','in quotes and the hit used','entre comillas y el hit usó')} <code>ep.value</code> {t('em vez de','instead of','en vez de')} <code>epn.value</code>.
+      {t('O GA4 pode não somar isso como receita. Corrija no dataLayer (número, sem aspas) ou na variável do GTM.', 'GA4 may omit this amount from revenue. Use a number without quotes in the dataLayer or correct the GTM variable.', 'Es posible que GA4 no lo sume a los ingresos. Usa un número sin comillas en el dataLayer o corrige la variable de GTM.')}
     </p>
   </div>
   <div class="mesa-rodape">
-    <span class="placar">GA4 ≠ · 3 de 4 chaves certas</span>
-    <span>HTTP 204: aceito pelo coletor. Confirme no DebugView.</span>
+    <span class="placar">{t("GA4 ≠ · 3 de 4 chaves certas", "GA4 ≠ · 3 of 4 keys match", "GA4 ≠ · 3 de 4 claves coinciden")}</span>
+    <span>{t("HTTP 204: aceito pelo coletor. Confirme no DebugView.", "HTTP 204. Accepted by the collector. Verify in DebugView.", "HTTP 204. El recolector lo aceptó. Confírmalo en DebugView.")}</span>
   </div>
   <figcaption id="mesa-legenda" class="mesa-legenda">
-    Ilustração com eventos de exemplo. Não é uma tela real da extensão.
+    {t("Ilustração com eventos de exemplo. Não é uma tela real da extensão.", "Illustration with sample events. The actual extension looks different.", "Ilustración con eventos de ejemplo. La interfaz real de la extensión es diferente.")}
   </figcaption>
 </figure>

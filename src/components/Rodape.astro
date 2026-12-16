@@ -2,40 +2,23 @@
 import Logo from './Logo.astro';
 import CreditoPHMR from './CreditoPHMR.astro';
 
-interface Props {
-  idioma?: 'pt' | 'en';
-}
-const { idioma = 'pt' } = Astro.props;
-const en = idioma === 'en';
-const legais = en
-  ? [
-      { href: '/en/privacy/', texto: 'Privacy policy' },
-      { href: '/en/terms/', texto: 'Terms of use' },
-    ]
-  : [
-      { href: '/privacidade/', texto: 'Política de privacidade' },
-      { href: '/termos/', texto: 'Termos de uso' },
-    ];
+import { inicio, idiomaDaPagina, tradutor, type Idioma } from '@/idiomas';
+interface Props { idioma?: Idioma }
+const { idioma = idiomaDaPagina(Astro.url) } = Astro.props;
+const t = tradutor(Astro.url);
+const legais = [
+  { href: t('/privacidade/', '/en/privacy/', '/es/privacidad/'), texto: t('Política de privacidade', 'Privacy policy', 'Política de privacidad') },
+  { href: t('/termos/', '/en/terms/', '/es/terminos/'), texto: t('Termos de uso', 'Terms of use', 'Términos de uso') },
+];
 ---
 
 <footer class="rodape">
   <div class="miolo rodape-grade">
     <div class="rodape-marca">
-      <Logo href="/" rotulo={en ? 'Validador GA4, home page (in Portuguese)' : 'Validador GA4, início'} />
-      {
-        en ? (
-          <>
-            <p>A tool in development by PHMR Tech Solutions.</p>
-            <p>Validador GA4 is not a Google product. The name GA4 appears only to say what the extension works with.</p>
-          </>
-        ) : (
-          <>
-            <p>Ferramenta em desenvolvimento pela PHMR Tech Solutions.</p>
-            <p>O Validador GA4 não é um produto do Google. O nome GA4 aparece só para dizer com o que a extensão trabalha.</p>
-          </>
-        )
-      }
-      <nav class="rodape-legal" aria-label={en ? 'Legal' : 'Documentos legais'}>
+      <Logo href={inicio[idioma]} rotulo={t('Validador GA4, início','Validador GA4, home','Validador GA4, inicio')} />
+      <p>{t('Ferramenta em desenvolvimento pela PHMR Tech Solutions.', 'A tool in development by PHMR Tech Solutions.', 'Herramienta en desarrollo de PHMR Tech Solutions.')}</p>
+      <p>{t('O Validador GA4 não é um produto do Google. O nome GA4 aparece só para dizer com o que a extensão trabalha.', 'Validador GA4 is not a Google product. The name GA4 identifies the platform the extension works with.', 'Validador GA4 no es un producto de Google. El nombre GA4 solo identifica la plataforma con la que trabaja la extensión.')}</p>
+      <nav class="rodape-legal" aria-label={t('Documentos legais','Legal','Aviso legal')}>
         {legais.map((l) => <a href={l.href}>{l.texto}</a>)}
       </nav>
     </div>

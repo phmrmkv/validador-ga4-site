@@ -1,24 +1,17 @@
 ---
 import Logo from './Logo.astro';
 import TemaAlternar from './TemaAlternar.astro';
-
-interface Props {
-  idioma: 'pt' | 'en';
-  /** Caminho da mesma página no outro idioma. */
-  outro: string;
-}
-const { idioma, outro } = Astro.props;
-const en = idioma === 'en';
+import Idiomas from './Idiomas.astro';
+import { inicio, idiomaDaPagina, tradutor, type Rotas } from '@/idiomas';
+interface Props { rotas: Rotas }
+const t = tradutor(Astro.url);
 ---
-
 <header class="cabecalho" data-cabecalho data-rolado="false">
   <div class="miolo cabecalho-linha">
-    <Logo href="/" rotulo={en ? 'Validador GA4, home page (in Portuguese)' : 'Validador GA4, início'} />
-    <nav class="nav-legal" aria-label={en ? 'Page options' : 'Opções da página'}>
-      <a class="link-nav" href={outro} hreflang={en ? 'pt-BR' : 'en'} lang={en ? 'pt-BR' : 'en'}>
-        {en ? 'Português' : 'English'}
-      </a>
+    <Logo href={inicio[idiomaDaPagina(Astro.url)]} rotulo={t('Validador GA4, início', 'Validador GA4, home', 'Validador GA4, inicio')} />
+    <div class="nav-legal">
+      <Idiomas rotas={Astro.props.rotas} />
       <TemaAlternar />
-    </nav>
+    </div>
   </div>
 </header>
