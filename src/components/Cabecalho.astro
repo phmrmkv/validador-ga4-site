@@ -29,7 +29,7 @@ const links = [
       {links.map((l) => <a class="link-nav" href={l.href}>{l.texto}</a>)}
     </nav>
     <div class="acoes-topo">
-      <Idiomas rotas={base ? {pt: '/404.html', en: '/en/404.html', es: '/es/404.html'} : inicio} />
+      <Idiomas rotas={base ? {pt: '/404.html', en: '/en/404/', es: '/es/404/'} : inicio} />
       <TemaAlternar />
       <details class="menu-mobile" data-menu>
         <summary aria-label={t('Menu','Menu','Menú')}>
