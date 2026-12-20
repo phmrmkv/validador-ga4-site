@@ -4,116 +4,81 @@ import Legal from '@/layouts/Legal.astro';
 
 <Legal
   idioma="en"
-  title="Privacy policy for the company version | Validador GA4"
-  description="Privacy policy for the company version of Validador GA4: sign-in with a Google account, access control and internal usage measurement on a PHMR server."
-  titulo="Validador GA4 · Company privacy policy"
-  meta="Updated November 19, 2026 · Extension version: 2.2.0"
-  alternates={{ pt: '/privacidade-empresa/', en: '/en/privacy-company/' }}
+  title="Corporate privacy policy | Validador GA4"
+  description="How Validador GA4 uses Google and Supabase for corporate access, what stays in your browser and when the extension contacts other services."
+  titulo="Privacy policy for Validador GA4 with corporate access"
+  meta="Extension version 2.6.0"
+  alternates={{ pt: '/privacidade-empresa/', en: '/en/privacy-company/', es: '/es/privacidad-empresa/' }}
 >
   <section class="legal-resumo" aria-labelledby="summary">
     <h2 id="summary">Summary</h2>
-    <ul>
-      <li>This policy applies only to the company version of Validador GA4. The public version has its own policy, which does not change.</li>
-      <li>To sign in, you use your corporate Google account. We receive your name and email address. We never see your password.</li>
-      <li>We send to the PHMR server which extension features you use and on which sites (the site name only) you ran a validation.</li>
-      <li>If you click “Suggest for the plan”, we send the event, parameter, value, meaning and screen path to the server for an administrator to review and record in the plan spreadsheet. This happens only when you click, and only administrators can see this information.</li>
-      <li>We never send the contents of the <code>dataLayer</code>, the page requests, full addresses, page content or your spreadsheet.</li>
-      <li>Only administrators see this data. Usage events are deleted after 180 days.</li>
-    </ul>
+    <p>This policy covers the edition that requires sign-in. PHMR Tech Solutions uses Supabase to verify your account and manage access. Your validation history and feature usage records stay in your browser. The <a href="/en/privacy/">edition without sign-in has its own privacy policy</a>.</p>
   </section>
 
-  <h2>1. Who handles the data</h2>
+  <h2>1. Who handles your data</h2>
   <p>
-    PHMR Tech Solutions is responsible for this version and for its own access and usage measurement server. Contact:{" "}
-    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
-  </p>
-  <p>
-    The company version is distributed to a closed group of people from the corporate domain. Anyone who signs in stays <strong>pending</strong> until an administrator approves them.
+    PHMR Tech Solutions is responsible for Validador GA4. If you have questions or would like to access, correct or delete your account data, email <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>. Never include passwords, verification codes or tokens in your message.
   </p>
 
-  <h2>2. What data is handled</h2>
+  <h2>2. Your account and access</h2>
+  <p>
+    You need an account on the authorized corporate domain and an active profile. There are two ways to sign in.
+  </p>
   <ul>
-    <li><strong>Name and email address</strong> from your Google account, and that account's internal identifier (<code>google_sub</code>), which we use to recognize you even if your email address changes.</li>
-    <li><strong>Team</strong> (QA, Dev, CRO, UX or Other), chosen by the administrator on approval.</li>
-    <li><strong>Usage events</strong>, from a closed list that the server refuses to go beyond:
-      <ul>
-        <li>panel opened (and on which screen: panel, window, developer tools or options);</li>
-        <li>extension tab opened;</li>
-        <li>measurement plan loaded (the source and the number of events in the plan, never its content);</li>
-        <li>validation summary: the <strong>site name (hostname)</strong> and how many items were OK, warnings and errors;</li>
-        <li>feature used (for example, test installation, export);</li>
-        <li>extension error (a code only).</li>
-      </ul>
-    </li>
-    <li><strong>Plan suggestions</strong> are sent only when you click “Suggest for the plan”. They include the event name, parameter, suggested value (with personal data already masked), the meaning you enter and the screen path (without the full address or query parameters), along with your email address and team. If you are an administrator, we also record who approved or rejected the suggestion and when.</li>
-    <li>Each event comes with the date and time, the extension version and the browser (Chrome or Edge).</li>
-    <li>The dates the access was created, approved and last used, and who approved it.</li>
+    <li><strong>Google.</strong> Google authenticates you and shares account identification details with Supabase. The extension uses your email address and account ID to verify access. Your Google password stays with Google.</li>
+    <li><strong>Email and password.</strong> When you sign up or reset your password, Supabase sends an eight-digit code to your corporate email address. Enter the code and set your password in the extension. Supabase receives the information it needs to verify the code and process your password. The extension does not store your password or the code in your validation history or saved session.</li>
   </ul>
   <p>
-    <strong>Note:</strong> the site name in the validation summary reveals which sites each person tested. Administrators see this data, linked to your name.
+    The extension checks your profile status and team, if assigned. Your browser stores your email address, account ID, access status, expiration details and the tokens used to maintain and renew your session. The extension checks access periodically. If the connection fails, an active profile can retain access for up to 24 hours after the last successful check.
+  </p>
+  <p>
+    Authorized administrators can see your email address, team, profile status, sign-in methods and the dates of registration, the last profile update and the last sign-in. They can approve, block or reactivate profiles. Records of access and team changes include when the change took place, who made it and which data changed. Supabase keeps technical authentication logs that may include the IP address used for your session.
   </p>
 
-  <h2>3. What we use it for</h2>
-  <p>Two purposes, and only these:</p>
+  <h2>3. What stays in your browser</h2>
+  <p>
+    Once you have access, the extension can start capturing data on permitted sites, even when the panel is closed. By default, capture covers every site your browser allows. To stop capture, click “Pause” in the panel. To change the domains, open Settings.
+  </p>
+  <p>
+    To check tagging and compare events with your measurement plan, the extension reads page addresses and titles, clicks, errors, <code>dataLayer</code> and <code>gtag</code> calls, measurement requests, consent signals, campaign parameters and technical information about the site. This includes requests the browser can observe to GA4, Google Ads and advertising platforms such as Meta and TikTok.
+  </p>
+  <p>
+    The extension saves captures, imported plans and settings in local storage. It masks personal data and identifiers it recognizes, but it may miss some. Review captures, reports and exported files before sharing them.
+  </p>
+  <p>
+    The default limits are 20,000 records per session and 300 sessions. You can change these limits and delete recordings. A local queue holds up to 500 usage records, which can include the features you opened, timestamps and domains you tested. Version 2.6.0 with Supabase does not send this queue, your validation history or your plan to the authentication service.
+  </p>
+
+  <h2>4. When the extension contacts other services</h2>
+  <p>
+    In addition to sign-in and session renewal, the following features make requests or can trigger data transfers when you use them.
+  </p>
   <ul>
-    <li><strong>Access control:</strong> allowing use only by those who were approved and blocking those who should not use it.</li>
-    <li><strong>Internal usage measurement:</strong> knowing who uses it, when and which features, to decide what to improve and to support troubleshooting.</li>
-  </ul>
-  <p>We do not sell this data, we do not use it for advertising, creditworthiness or lending, and we do not pass it on to third parties.</p>
-
-  <h2>4. What is not collected</h2>
-  <ul>
-    <li>the contents of the <code>dataLayer</code> and the payloads of the site's requests;</li>
-    <li>full page addresses (only the site name, in the validation summary);</li>
-    <li>page content, text, forms, passwords and cookies;</li>
-    <li>the content of the measurement plan and the spreadsheet link;</li>
-    <li>your Google password and any access to Gmail, Drive or other services. The extension asks only for your name and email address (the <code>openid</code>, <code>email</code> and <code>profile</code> scopes).</li>
+    <li><strong>Google Sheets.</strong> If you configure a spreadsheet, the extension reads it using the Google session in your browser. When automatic sync is on, the extension checks the spreadsheet every 30 minutes by default. You can turn off automatic sync in Settings.</li>
+    <li><strong>PageSpeed Insights.</strong> At your request, Google receives the page address including the domain and path, without query parameters or the fragment. If you configure an API key, the request also includes that key. Google opens the page to measure it. Use only public pages and check the path for sensitive information.</li>
+    <li><strong>DNS and company information.</strong> DNS lookups send the domain to Google's DNS service. Company lookups send the Brazilian company registration number (CNPJ) to BrasilAPI. The CVM lookup downloads a public file and searches for the CNPJ in your browser.</li>
+    <li><strong>Site certificate.</strong> With your permission, the extension temporarily uses the browser debugger to inspect the certificate for the tab. Choosing to reload the page generates another visit.</li>
+    <li><strong>Tests on a page.</strong> “Test installation” and “Send to page” can load tags or insert events in the selected tab. This can send real data to the configured destinations. To check a command only in the extension, use “Validate” in the Manual tab.</li>
   </ul>
   <p>
-    This data continues to be handled only in your browser, as described in the <a href="/en/privacy/">public version's policy</a>. Until you are approved, the extension also records nothing from the pages.
+    Authentication requests use HTTPS. <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, <a href="https://policies.google.com/privacy" rel="noopener">Google</a> and the other services involved apply their own policies to the data they receive.
   </p>
 
-  <h2>5. Where the data is kept</h2>
+  <h2>5. How to sign out and remove data</h2>
   <p>
-    On PHMR's own server, hosted in Brazil. We do not use Google Analytics, Firebase or any other third-party analytics service for this measurement. Access to the server is protected by HTTPS.
+    When you choose “Sign out”, the extension asks Supabase to end the session, removes your local account session and clears the usage queue. Recordings and settings stay in the browser until you remove them or uninstall the extension. On a shared computer, use “Clear all sessions” in Settings and remove the configured spreadsheet before signing out. Files you have exported stay where you saved them.
   </p>
   <p>
-    Sign-in goes through Google, which has its own privacy policy: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+    Signing out or uninstalling the extension does not delete your corporate account. To request account deletion or ask how long account data, access records and backups are kept, contact PHMR at the email address above.
   </p>
 
-  <h2>6. How long we keep it</h2>
-  <ul>
-    <li><strong>Usage events:</strong> 180 days. After that, they are deleted automatically.</li>
-    <li><strong>Plan suggestions.</strong> We keep them as long as they are useful for review and for keeping a record of what was added to the spreadsheet. If you request deletion, we remove your email address from the suggestions.</li>
-    <li><strong>Sign-in sessions:</strong> up to 30 days after they expire or are ended.</li>
-    <li><strong>Profile (name, email address, team, access status):</strong> while you have access. If you ask for deletion, we delete it.</li>
-    <li>The server has a daily backup, kept for up to 7 days, plus a weekly backup from the hosting provider. Deleted data disappears from these backups when they expire.</li>
-  </ul>
-  <p>If the server is down, people who were already approved keep using the extension for up to 24 hours since the last confirmation.</p>
-
-  <h2>7. Who has access</h2>
+  <h2>6. Limited Use</h2>
   <p>
-    Only PHMR administrators can access the data through the administration panel and, for plan suggestions, through the “Suggestions” tab in the extension. Access requires signing in with an authorized Google account. Administrator actions (approve, block, change team, export, delete) are logged. The data is not shared with your company unless the law requires it or you authorize it.
+    Our use of information received from Google APIs complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. We use the data to authenticate you, manage access and provide the validation features you use. We do not sell this data or use it for advertising, credit assessments or lending.
   </p>
 
-  <h2>8. Your rights</h2>
+  <h2>7. Updates</h2>
   <p>
-    Under Brazil's LGPD, you can ask for confirmation of processing, access, correction, anonymization, portability and deletion of your data, and find out who it is shared with. To make a request, write to{" "}
-    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a> from your account's email address. Deletion removes your profile, your sessions and your usage events. After that, access returns only with a new request and a new approval.
-  </p>
-  <p>You can also sign out at any time with the extension's “Sign out” option, and uninstall the extension.</p>
-
-  <h2>9. Limited Use (Chrome Web Store)</h2>
-  <p>
-    The use of user data handled by Validador GA4 · Company adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements: the data is used only for access control and internal usage measurement, is never sold or used for advertising, creditworthiness or lending, and is seen only by administrators.
-  </p>
-
-  <h2>10. Changes to this policy</h2>
-  <p>If this policy changes, the new version will be published on this page, with the date it was updated.</p>
-
-  <h2>11. Contact</h2>
-  <p>
-    PHMR Tech Solutions:{" "}
-    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
+    We will publish changes to this policy on this page and specify which version they apply to.
   </p>
 </Legal>

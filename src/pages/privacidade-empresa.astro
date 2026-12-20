@@ -4,116 +4,81 @@ import Legal from '@/layouts/Legal.astro';
 
 <Legal
   idioma="pt"
-  title="Política de privacidade da versão da empresa | Validador GA4"
-  description="Política de privacidade da versão da empresa do Validador GA4: login com conta Google, controle de acesso e medição de uso interno em servidor da PHMR."
-  titulo="Política de privacidade do Validador GA4 · Empresa"
-  meta="Atualizada em 19 de novembro de 2026 · Versão da extensão: 2.2.0"
-  alternates={{ pt: '/privacidade-empresa/', en: '/en/privacy-company/' }}
+  title="Política de privacidade da versão corporativa | Validador GA4"
+  description="Como o Validador GA4 usa Google e Supabase no acesso corporativo, o que fica no navegador e quando os recursos da extensão consultam serviços externos."
+  titulo="Política de privacidade do Validador GA4 com acesso corporativo"
+  meta="Versão 2.6.0 da extensão"
+  alternates={{ pt: '/privacidade-empresa/', en: '/en/privacy-company/', es: '/es/privacidad-empresa/' }}
 >
   <section class="legal-resumo" aria-labelledby="resumo">
     <h2 id="resumo">Resumo</h2>
-    <ul>
-      <li>Esta política vale só para a versão da empresa do Validador GA4. A versão pública tem a sua própria política, e ela não muda.</li>
-      <li>Para entrar, você usa a sua conta Google corporativa. Nós recebemos o seu nome e o seu e-mail. Nunca vemos a sua senha.</li>
-      <li>Enviamos ao servidor da PHMR quais funções da extensão você usa e em quais sites (só o nome do site) você rodou uma validação.</li>
-      <li>Se você clicar em "Sugerir ao plano", enviamos ao servidor o evento, o parâmetro, o valor, o significado e o caminho da tela, para um administrador revisar e gravar na planilha do plano. Isso só acontece por clique, e só os administradores veem.</li>
-      <li>Nunca enviamos o conteúdo do <code>dataLayer</code>, os envios das páginas, endereços completos, o conteúdo das páginas nem a sua planilha.</li>
-      <li>Só os administradores veem esses dados. Os eventos de uso são apagados depois de 180 dias.</li>
-    </ul>
+    <p>Esta política vale para a edição que pede login. A PHMR Tech Solutions usa o Supabase para verificar sua conta e controlar o acesso. O histórico das validações e os registros de uso das funções ficam no navegador. A <a href="/privacidade/">edição sem login tem outra política</a>.</p>
   </section>
 
-  <h2>1. Quem trata os dados</h2>
+  <h2>1. Quem cuida dos dados</h2>
   <p>
-    A PHMR Tech Solutions é a responsável por esta versão e por um servidor próprio de acesso e medição de uso. Contato:{" "}
-    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
-  </p>
-  <p>
-    A versão da empresa é distribuída a um grupo fechado de pessoas do domínio corporativo. Quem entra fica <strong>pendente</strong> até um administrador aprovar.
+    A PHMR Tech Solutions é responsável pelo Validador GA4. Para tirar dúvidas ou pedir acesso, correção ou exclusão dos seus dados de conta, escreva para <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>. Nunca inclua senhas, códigos de confirmação ou tokens na mensagem.
   </p>
 
-  <h2>2. Quais dados são tratados</h2>
+  <h2>2. Conta e controle de acesso</h2>
+  <p>
+    O acesso depende de uma conta do domínio corporativo autorizado e de um perfil ativo. Você pode entrar de duas formas.
+  </p>
   <ul>
-    <li><strong>Nome e e-mail</strong> da sua conta Google, e o identificador interno dessa conta (<code>google_sub</code>), que usamos para reconhecer você mesmo que o e-mail mude.</li>
-    <li><strong>Equipe</strong> (QA, Dev, CRO, UX ou Outra), escolhida pelo administrador na aprovação.</li>
-    <li><strong>Eventos de uso</strong>, de uma lista fechada que o servidor recusa ultrapassar:
-      <ul>
-        <li>painel aberto (e em qual tela: painel, janela, ferramentas do desenvolvedor ou opções);</li>
-        <li>aba da extensão aberta;</li>
-        <li>plano de mensuração carregado (a origem e a quantidade de eventos do plano, nunca o conteúdo);</li>
-        <li>resumo de uma validação: o <strong>nome do site (hostname)</strong> e quantos itens deram OK, alerta e erro;</li>
-        <li>função usada (por exemplo, testar instalação, exportar);</li>
-        <li>erro da extensão (apenas um código).</li>
-      </ul>
-    </li>
-    <li><strong>Sugestões ao plano</strong>, só quando você clica em "Sugerir ao plano": o nome do evento, o parâmetro, o valor sugerido (já com dados pessoais mascarados), o significado que você digitar e o caminho da tela (sem endereço completo nem parâmetros de consulta), junto do seu e-mail e da sua equipe. Se você for administrador, também guardamos quem aprovou ou recusou e quando.</li>
-    <li>Junto de cada evento seguem a data e a hora, a versão da extensão e o navegador (Chrome ou Edge).</li>
-    <li>Datas de criação do acesso, de aprovação e do último acesso, e quem aprovou.</li>
+    <li><strong>Com Google.</strong> O Google autentica você e compartilha dados de identificação da conta com o Supabase. A extensão usa o e-mail e o identificador da conta para verificar o acesso. A senha do Google permanece com o Google.</li>
+    <li><strong>Com e-mail e senha.</strong> No cadastro e na recuperação de senha, o Supabase envia um código de oito dígitos ao e-mail corporativo. Você digita o código e define uma senha na extensão. O Supabase recebe as informações necessárias para verificar o código e processar a senha. A extensão não grava a senha nem o código no histórico de validações ou na sessão salva.</li>
   </ul>
   <p>
-    <strong>Atenção:</strong> o nome do site no resumo de validação revela quais sites cada pessoa testou. Esse dado é visto pelos administradores, ligado ao seu nome.
+    A extensão consulta o estado do perfil e a equipe, quando informada. O navegador guarda o e-mail, o identificador, o estado do acesso, os dados de validade e os tokens usados para manter e renovar a sessão. A extensão verifica o acesso periodicamente. Se houver falha de conexão, um perfil ativo pode continuar liberado por até 24 horas desde a última confirmação.
+  </p>
+  <p>
+    Administradores autorizados podem consultar o e-mail, a equipe, o estado do perfil, os métodos de entrada e as datas de cadastro, atualização e último acesso. Podem aprovar, bloquear ou reativar perfis. Alterações de acesso e equipe ficam registradas com data, responsável e os dados alterados. O Supabase mantém registros técnicos de autenticação que podem incluir o endereço IP da sessão.
   </p>
 
-  <h2>3. Para que usamos</h2>
-  <p>Duas finalidades, e só elas:</p>
+  <h2>3. O que fica no navegador</h2>
+  <p>
+    Depois da liberação, a extensão pode iniciar a captura nos sites permitidos, inclusive com o painel fechado. Por padrão, a captura abrange todos os sites em que o navegador a permite. Para interrompê-la, clique em “Pausar” no painel. Para ajustar os domínios, abra as Opções.
+  </p>
+  <p>
+    Para conferir o tagueamento e comparar os eventos com seu plano, a extensão lê dados como endereços e títulos de páginas, cliques, erros, chamadas do <code>dataLayer</code> e do <code>gtag</code>, requisições de medição, sinais de consentimento, parâmetros de campanhas e informações técnicas do site. Isso inclui envios observáveis para GA4, Google Ads e plataformas de mídia, como Meta e TikTok.
+  </p>
+  <p>
+    As capturas, os planos importados e as configurações ficam no armazenamento local da extensão. A extensão mascara dados pessoais e identificadores que reconhece, mas a detecção pode ser incompleta. Revise capturas, relatórios e arquivos exportados antes de compartilhá-los.
+  </p>
+  <p>
+    O limite padrão é de 20 mil registros por sessão e 300 sessões. Você pode alterar os limites e apagar as gravações. Há também uma fila local de até 500 registros de uso, que pode incluir funções abertas, horários e domínios testados. A edição 2.6.0 com Supabase não envia essa fila, o histórico das validações ou o plano ao serviço de autenticação.
+  </p>
+
+  <h2>4. Quando há comunicação externa</h2>
+  <p>
+    Além do login e da renovação da sessão, os recursos abaixo fazem consultas ou podem gerar envios quando você os utiliza.
+  </p>
   <ul>
-    <li><strong>Controle de acesso:</strong> permitir o uso somente a quem foi aprovado e bloquear quem não deve usar.</li>
-    <li><strong>Medição de uso interno:</strong> saber quem usa, quando e quais funções, para decidir o que melhorar e para apoiar o suporte.</li>
-  </ul>
-  <p>Não vendemos esses dados, não os usamos para publicidade, análise de crédito ou empréstimos e não os repassamos a terceiros.</p>
-
-  <h2>4. O que não é coletado</h2>
-  <ul>
-    <li>o conteúdo do <code>dataLayer</code> e os payloads dos envios do site;</li>
-    <li>endereços completos das páginas (só o nome do site, no resumo de validação);</li>
-    <li>o conteúdo das páginas, textos, formulários, senhas e cookies;</li>
-    <li>o conteúdo do plano de mensuração e o link da planilha;</li>
-    <li>a sua senha do Google e qualquer acesso a Gmail, Drive ou outros serviços. A extensão pede só o seu nome e o seu e-mail (escopos <code>openid</code>, <code>email</code> e <code>profile</code>).</li>
+    <li><strong>Google Sheets.</strong> Se você configurar uma planilha, a extensão faz a leitura usando sua sessão do Google no navegador. Com a sincronização automática ligada, a consulta se repete, por padrão, a cada 30 minutos. Você pode desativar a sincronização nas Opções.</li>
+    <li><strong>PageSpeed Insights.</strong> A pedido, o Google recebe o endereço da página com domínio e caminho, sem os parâmetros de consulta e sem o fragmento. Se você configurar uma chave de API, ela também vai na solicitação. O Google abre a página para medi-la. Use apenas páginas públicas e confira se o caminho contém informações sensíveis.</li>
+    <li><strong>DNS e dados de empresas.</strong> A consulta de DNS envia o domínio ao serviço DNS do Google. A consulta de cadastro envia o CNPJ à BrasilAPI. A consulta da CVM baixa um arquivo público e busca o CNPJ no navegador.</li>
+    <li><strong>Certificado do site.</strong> Se você autorizar, a extensão usa temporariamente o depurador do navegador para consultar o certificado da aba. A opção de recarregar faz uma nova visita à página.</li>
+    <li><strong>Testes na página.</strong> Os comandos “Testar instalação” e “Disparar na página” podem carregar tags ou inserir eventos na aba escolhida. Isso pode gerar envios reais aos destinos configurados. Para conferir um comando apenas na extensão, use “Validar” na aba Manual.</li>
   </ul>
   <p>
-    Esses dados continuam sendo tratados só no seu navegador, como descreve a <a href="/privacidade/">política da versão pública</a>. Enquanto você não for liberado, a extensão também não grava nada das páginas.
+    As consultas de autenticação usam HTTPS. O <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>, o <a href="https://policies.google.com/privacy" rel="noopener">Google</a> e os demais serviços envolvidos aplicam suas próprias políticas aos dados que recebem.
   </p>
 
-  <h2>5. Onde ficam os dados</h2>
+  <h2>5. Como encerrar o acesso e remover dados</h2>
   <p>
-    Em um servidor próprio da PHMR, hospedado no Brasil. Não usamos Google Analytics, Firebase nem outro serviço de análise de terceiros para essa medição. O acesso ao servidor é protegido por HTTPS.
+    Ao escolher “Sair”, a extensão solicita o encerramento da sessão ao Supabase, remove a sessão local da conta e apaga a fila de uso. As gravações e configurações permanecem no navegador até você removê-las ou desinstalar a extensão. Em um computador compartilhado, use “Limpar todas as sessões” nas Opções e remova a planilha configurada antes de sair. Arquivos já exportados ficam onde você os salvou.
   </p>
   <p>
-    O login passa pelo Google, que tem a sua própria política de privacidade: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+    Sair ou desinstalar a extensão não exclui a conta corporativa. Para solicitar a exclusão da conta ou consultar os prazos aplicáveis ao cadastro, aos registros de acesso e às cópias de segurança, use o contato da PHMR indicado acima.
   </p>
 
-  <h2>6. Por quanto tempo guardamos</h2>
-  <ul>
-    <li><strong>Eventos de uso:</strong> 180 dias. Depois disso, são apagados automaticamente.</li>
-    <li><strong>Sugestões ao plano:</strong> enquanto forem úteis à revisão e ao registro do que entrou na planilha. Pedindo a exclusão, apagamos o seu e-mail das sugestões.</li>
-    <li><strong>Sessões de login:</strong> até 30 dias depois de expirarem ou de serem encerradas.</li>
-    <li><strong>Cadastro (nome, e-mail, equipe, estado do acesso):</strong> enquanto você tiver acesso. Pedindo a exclusão, apagamos.</li>
-    <li>O servidor tem cópia de segurança diária, guardada por até 7 dias, além de uma cópia semanal da hospedagem. Um dado apagado some dessas cópias quando elas vencem.</li>
-  </ul>
-  <p>Se o servidor estiver fora do ar, quem já foi liberado continua usando por até 24 horas desde a última confirmação.</p>
-
-  <h2>7. Quem acessa</h2>
+  <h2>6. Uso limitado</h2>
   <p>
-    Somente os administradores da PHMR, pelo painel de administração (e, para as sugestões ao plano, pela aba "Sugestões" da extensão), que exige login com conta Google autorizada. As ações dos administradores (aprovar, bloquear, mudar equipe, exportar, excluir) ficam registradas. Os dados não são compartilhados com a sua empresa, a menos que a lei exija ou que você autorize.
+    O uso das informações recebidas das APIs do Google segue a <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener">Política de Dados do Usuário da Chrome Web Store</a>, incluindo os requisitos de Uso Limitado. Usamos os dados para autenticar você, controlar o acesso e oferecer os recursos de validação que você utiliza. Não vendemos esses dados nem os usamos para publicidade, avaliação de crédito ou concessão de empréstimos.
   </p>
 
-  <h2>8. Seus direitos</h2>
+  <h2>7. Atualizações</h2>
   <p>
-    Pela LGPD, você pode pedir confirmação do tratamento, acesso, correção, anonimização, portabilidade e a exclusão dos seus dados, e se informar com quem eles são compartilhados. Para pedir, escreva para{" "}
-    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a> do e-mail da sua conta. A exclusão apaga o seu cadastro, as suas sessões e os seus eventos de uso. Depois dela, o acesso só volta com um novo pedido e uma nova aprovação.
-  </p>
-  <p>Você também pode sair a qualquer momento pela opção “Sair” da extensão, e desinstalar a extensão.</p>
-
-  <h2>9. Uso Limitado (Chrome Web Store)</h2>
-  <p>
-    O uso dos dados de usuário tratados pelo Validador GA4 · Empresa segue a Política de Dados do Usuário da Chrome Web Store, inclusive os requisitos de Uso Limitado: os dados servem só para o controle de acesso e a medição de uso interno, não são vendidos nem usados para publicidade, análise de crédito ou empréstimos, e só os administradores os veem.
-  </p>
-
-  <h2>10. Mudanças nesta política</h2>
-  <p>Se esta política mudar, a nova versão será publicada nesta página, com a data de atualização.</p>
-
-  <h2>11. Contato</h2>
-  <p>
-    PHMR Tech Solutions:{" "}
-    <a href="mailto:phmrtechsolutions@gmail.com">phmrtechsolutions@gmail.com</a>.
+    As mudanças desta política serão publicadas nesta página com a indicação da versão a que se aplicam.
   </p>
 </Legal>
