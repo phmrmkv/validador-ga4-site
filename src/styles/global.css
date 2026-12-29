@@ -435,3 +435,18 @@ html:not(.js) [data-tema-botao], html:not(.js) [data-abrir] { display: none; }
   .menu-mobile > summary {padding:.4rem;justify-content:center;min-width:2.5rem}
 }
 @media(max-width:365px){.cabecalho .logo-marca {display:none}}
+
+/* Cabeçalho compartilhado dos documentos e das páginas de erro. */
+.cabecalho .cabecalho-linha,.rodape .rodape-grade {
+  width:min(100% - 2 * clamp(.75rem,2.5vw,4rem),170rem);
+  max-width:none;
+  padding-inline:0;
+}
+.cabecalho .nav-legal {gap:.45rem;flex-wrap:nowrap}
+.cabecalho .logo-marca,.rodape .logo-marca {display:block;border-radius:25%}
+.cabecalho .logo-texto,.rodape .logo-texto {letter-spacing:-.04em}
+@media(max-width:365px) {
+  .cabecalho .logo {gap:.25rem}
+  .cabecalho .logo-texto {font-size:.9rem;white-space:normal}
+  .cabecalho .nav-legal {gap:.18rem}
+}

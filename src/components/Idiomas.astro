@@ -4,43 +4,96 @@ interface Props { rotas?: Rotas }
 const { rotas = inicio } = Astro.props;
 const atual = idiomaDaPagina(Astro.url);
 const t = tradutor(Astro.url);
+const label = t('Idioma','Language','Idioma');
 ---
-<nav class="idiomas" aria-label={t('Idioma','Language','Idioma')}>
-  {(Object.keys(inicio) as Idioma[]).map(id => (
-    <a href={rotas[id]} lang={id === 'pt' ? 'pt-BR' : id} hreflang={id === 'pt' ? 'pt-BR' : id}
-       title={nomes[id]} aria-label={nomes[id]} aria-current={id === atual ? 'page' : undefined}>
-      <img src={`/idiomas/${id}.svg`} width="16" height="12" alt="" />
-      {id.toUpperCase()}
-    </a>
-  ))}
-</nav>
+<details class="idiomas">
+  <summary aria-label={label + ' · ' + nomes[atual]} title={label}>
+    <img src={'/idiomas/' + atual + '.svg'} width="21" height="16" alt="" />
+    {atual.toUpperCase()}
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+  </summary>
+  <nav aria-label={label}>
+    {(Object.keys(inicio) as Idioma[]).map(id => (
+      <a href={rotas[id]} lang={id === 'pt' ? 'pt-BR' : id} hreflang={id === 'pt' ? 'pt-BR' : id}
+         aria-current={id === atual ? 'page' : undefined}>
+        <img src={'/idiomas/' + id + '.svg'} width="21" height="16" alt="" />
+        {nomes[id]}
+        {id === atual && <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 10 5 5L17 5"/></svg>}
+      </a>
+    ))}
+  </nav>
+</details>
 <script>
-  const links = document.querySelectorAll<HTMLAnchorElement>('.idiomas a');
-  const atualizar = () => links.forEach(link => {
-    link.search = location.search;
-    link.hash = location.hash;
-  });
-  atualizar();
-  window.addEventListener('hashchange', atualizar);
+  const seletor = document.querySelector<HTMLDetailsElement>('.idiomas');
   const chave = 'ga4-posicao-idioma';
-  links.forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    try { sessionStorage.setItem(chave, JSON.stringify([link.pathname, scrollY])); } catch {}
-  }));
-  try {
-    const [destino, y] = JSON.parse(sessionStorage.getItem(chave) ?? '[]');
-    sessionStorage.removeItem(chave);
-    if (destino === location.pathname && Number.isFinite(y)) {
-      window.addEventListener('load', () => requestAnimationFrame(() => scrollTo({top: y, behavior: 'instant'})), {once:true});
-    }
-  } catch {}
+  if (seletor) {
+    const botao = seletor.querySelector('summary')!;
+    const links = [...seletor.querySelectorAll<HTMLAnchorElement>('a')];
+    const atualizar = () => links.forEach(link => {
+      link.search = location.search;
+      link.hash = location.hash;
+    });
+    atualizar();
+    window.addEventListener('hashchange', atualizar);
+    seletor.addEventListener('toggle', atualizar);
+    const fechar = () => { seletor.open = false; };
+    document.addEventListener('pointerdown', e => { if (!seletor.contains(e.target as Node)) fechar(); });
+    document.addEventListener('focusin', e => { if (!seletor.contains(e.target as Node)) fechar(); });
+    seletor.addEventListener('keydown', e => {
+      const alvo = e.target;
+      if (e.key === 'Escape' && seletor.open) {
+        e.preventDefault();
+        fechar();
+        botao.focus({preventScroll:true});
+      } else if (e.key === ' ' && alvo instanceof HTMLAnchorElement) {
+        e.preventDefault();
+        alvo.click();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        seletor.open = true;
+        const i = links.findIndex(item => item === alvo);
+        const novo = e.key === 'ArrowDown' ? (i + 1) % links.length : (i <= 0 ? links.length : i) - 1;
+        links[novo].focus();
+      }
+    });
+    links.forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      fechar();
+      if (link.hasAttribute('aria-current')) {
+        event.preventDefault();
+        botao.focus({preventScroll:true});
+        return;
+      }
+      try { sessionStorage.setItem(chave, JSON.stringify([link.pathname, scrollY, event.detail === 0])); } catch {}
+    }));
+    try {
+      const [destino, y, teclado] = JSON.parse(sessionStorage.getItem(chave) ?? '[]');
+      sessionStorage.removeItem(chave);
+      if (destino === location.pathname && Number.isFinite(y)) {
+        const restaurar = () => requestAnimationFrame(() => {
+          if (teclado) botao.focus({preventScroll:true});
+          scrollTo({top:y, behavior:'instant'});
+        });
+        if (document.readyState === 'complete') restaurar();
+        else window.addEventListener('load', restaurar, {once:true});
+      }
+    } catch {}
+  }
 </script>
 <style>
-  .idiomas {display:flex;align-items:center;border:1px solid var(--borda);border-radius:2rem;padding:2px;}
-  .idiomas a {display:flex;align-items:center;justify-content:center;gap:.35rem;padding-inline:.6rem;line-height:1.1;min-width:2.1rem;min-height:2.5rem;color:var(--tinta);font-size:.79rem;font-weight:650;text-decoration:none;border-radius:2rem}
-  .idiomas img {border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 18%,transparent)}
-  @media(max-width:639px){.idiomas a{flex-direction:column;gap:3px;padding:0;min-height:2.65rem}}
-  .idiomas a:hover,.idiomas a:focus-visible {text-decoration:underline}
-  .idiomas [aria-current] {color:var(--sobre-carmim);background:var(--carmim)}
-  @media(max-width:480px){.idiomas a{min-width:1.95rem}}
+  .idiomas { position:relative; flex:none; color:var(--tinta); font-size:.875rem; line-height:1.25; }
+  .idiomas summary,.idiomas a { display:flex; align-items:center; gap:.55rem; padding:.55rem .78rem; border-radius:.7rem; cursor:pointer; min-height:44px; }
+  .idiomas summary { border:1px solid var(--borda); font-weight:690; font-size:.82rem; list-style:none; background:var(--superficie); }
+  .idiomas summary::-webkit-details-marker { display:none; }
+  .idiomas summary svg { transition:transform .18s ease; }
+  .idiomas[open] summary svg { transform:rotate(180deg); }
+  .idiomas nav { position:absolute; top:calc(100% + .44rem); right:0; z-index:55; display:grid; width:min(13rem, 100vw - 5rem); gap:.18rem; padding:.35rem; border:1px solid var(--borda); background:var(--superficie); border-radius:.95rem; box-shadow:0 12px 40px #07122225; }
+  .idiomas a { color:inherit; font-weight:550; text-decoration:none; }
+  .idiomas img { flex:none; width:21px; height:16px; object-fit:cover; border-radius:3px; box-shadow:0 0 0 1px color-mix(in srgb,currentColor 14%,transparent); }
+  .idiomas summary:hover,.idiomas a:hover,.idiomas a[aria-current] { background:color-mix(in srgb,var(--tinta) 7%,var(--superficie)); }
+  .idiomas a[aria-current] { font-weight:700; }
+  .idiomas a svg { margin-left:auto; }
+  .idiomas :focus-visible { outline:2px solid var(--anel); outline-offset:1px; }
+  @media(max-width:480px){ .idiomas summary{padding:.48rem .55rem;gap:.4rem} }
+  @media(prefers-reduced-motion:reduce){ .idiomas summary svg {transition:none} }
 </style>
