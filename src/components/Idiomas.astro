@@ -30,7 +30,7 @@ const t = tradutor(Astro.url);
   try {
     const [destino, y] = JSON.parse(sessionStorage.getItem(chave) ?? '[]');
     sessionStorage.removeItem(chave);
-    if (destino === location.pathname && !location.hash && Number.isFinite(y)) {
+    if (destino === location.pathname && Number.isFinite(y)) {
       window.addEventListener('load', () => requestAnimationFrame(() => scrollTo({top: y, behavior: 'instant'})), {once:true});
     }
   } catch {}
