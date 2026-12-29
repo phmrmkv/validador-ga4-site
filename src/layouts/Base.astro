@@ -48,8 +48,7 @@ const imagem = new URL('/og-image.jpg', Astro.site);
     {alternates && <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />}
     {alternates && <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />}
     {alternates && <link rel="alternate" hreflang="x-default" href={new URL(alternates.pt, Astro.site)} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/validador.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={em ? 'en_US' : lang === 'es' ? 'es_ES' : 'pt_BR'} />
@@ -60,7 +59,7 @@ const imagem = new URL('/og-image.jpg', Astro.site);
     <meta property="og:image" content={imagem} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={lang === 'es' ? 'Validador GA4, extensión para Chrome y Edge que revisa el etiquetado de GA4 (en desarrollo)' : em ? 'Validador GA4: a Chrome and Edge extension that checks GA4 tagging (in development)' : 'Validador GA4: extensão para Chrome e Edge que confere o tagueamento do GA4 (em desenvolvimento)'} />
+    <meta property="og:image:alt" content={lang === 'es' ? 'Validador GA4, extensión para Chrome y Edge que revisa el etiquetado de GA4' : em ? 'Validador GA4: a Chrome and Edge extension that checks GA4 tagging' : 'Validador GA4: extensão para Chrome e Edge que confere o tagueamento do GA4'} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <link rel="sitemap" href="/sitemap-index.xml" />}
   </head>

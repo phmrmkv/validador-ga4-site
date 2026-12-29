@@ -1,0 +1,12 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Validador GA4">
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="#111827"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke-width="16">
+      <path d="M32 57v6" stroke="#FDBA32"/>
+      <path d="M56 43v38" stroke="#F97316"/>
+      <path d="M80 28v28" stroke="#EA580C"/>
+    </g>
+    <path d="M26 77 53 101 104 48" stroke="#111827" stroke-width="27" stroke-linejoin="round"/>
+    <path d="M26 77 53 101 104 48" stroke="#FFF" stroke-width="14" stroke-linejoin="round"/>
+  </g>
+</svg>
