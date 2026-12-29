@@ -146,7 +146,7 @@ const perguntas = [
         if (destino === location.pathname) demo.setAttribute('data-ok','');
       } catch {}
       document.querySelectorAll('.v-prefs .idiomas a').forEach(link => link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        if (link.hasAttribute('aria-current') || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
         try {
           if (demo.hasAttribute('data-ok')) sessionStorage.setItem(chave,link.pathname);
           else sessionStorage.removeItem(chave);

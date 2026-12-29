@@ -4,12 +4,12 @@ const t = tradutor(Astro.url);
 import { inicio, idiomaDaPagina } from '@/idiomas';
 const idioma = idiomaDaPagina(Astro.url);
 import Base from '@/layouts/Base.astro';
-import Cabecalho from '@/components/Cabecalho.astro';
+import Cabecalho from '@/components/CabecalhoLegal.astro';
 import Rodape from '@/components/Rodape.astro';
 ---
 
 <Base lang={idioma === "pt" ? "pt-BR" : idioma} title={t("Página não encontrada | Validador GA4", "Page not found | Validador GA4", "Página no encontrada | Validador GA4")} description={t("Esta página não existe no site do Validador GA4.", "This page does not exist on the Validador GA4 site.", "Esta página no existe en el sitio de Validador GA4.")} noindex>
-  <Cabecalho slot="topo" base={inicio[idioma]} />
+  <Cabecalho slot="topo" rotas={{pt: "/404.html", en: "/en/404/", es: "/es/404/"}} />
   <section class="miolo pagina-erro" aria-labelledby="titulo-erro">
     <div>
       <h1 id="titulo-erro">{t("Esse endereço não confere", "We couldn’t find this page", "No encontramos esta página")}</h1>
